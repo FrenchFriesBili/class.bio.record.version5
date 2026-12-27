@@ -2209,7 +2209,7 @@
                             <b id="statTotal">15</b>
                             <span class="badge">100% 已归档</span>
                         </div>
-                        <div class="hero-sub">当前收录的班级生物档案总数，点击柱状图可直接查看</div>
+                        <div class="hero-sub">柱高按对应档案的实际文件总大小换算（KB，对数比例），点击可直接查看</div>
                         <div class="bars" id="barChart"></div>
                         <div class="bar-legend">
                             <span><i></i>档案 / 图集</span>
@@ -2587,7 +2587,7 @@
             media: { type: 'img', src: 'assets/img/AnotherData/IMG_20261218_024046_edit_17777606186597.jpg' },
             desc: '', hobby: '—' },
         2: { title: '农大吊的新档案', icon: '🌾', name: '农大吊',
-            media: { type: 'img', src: 'assets/img/AnotherData/IMG_20261227_154640_edit_227390675414475.JPG' },
+            media: { type: 'img', src: 'assets/img/AnotherData/IMG_20261227_154640_edit_227390675414475.jpg' },
             desc: '', hobby: '—' },
         3: { title: '新男团出道秘图', icon: '😂', name: '新男团',
             media: { type: 'img', src: 'assets/img/AnotherData/IMG_20261227_154146.jpg' },
@@ -2608,7 +2608,7 @@
             media: { type: 'video', src: 'assets/video/mmexport1781624825964.mp4' },
             desc: '', hobby: '—' },
         9: { title: '三人行', icon: '👎', name: '三人行',
-            media: { type: 'img', src: 'assets/img/AnotherData/IMG_20261218_204808.jpg' },
+            media: { type: 'img', src: 'assets/img/AnotherData/mmexport1797517818256.jpg' },
             desc: '', hobby: '—' },
         10: { title: '猪猪侠的新档案', icon: '🦸', name: '猪猪侠',
             media: { type: 'img', src: 'assets/img/AnotherData/IMG_20261218_201101_edit_22840815780822.jpg' },
@@ -2673,18 +2673,41 @@
     document.getElementById('statMusic').textContent = 4;
     document.getElementById('statSpots').textContent = 10;
 
-    /* ===== 总览：柱状图 ===== */
+    /* ===== 总览：柱状图（文件字节数取自网站 ZIP，图集为全部文件总和） ===== */
     var barChart = document.getElementById('barChart');
-    ORDER.forEach(function (key, i) {
+    var archiveSizes = {
+        1: 613405,
+        2: 113771,
+        3: 430039,
+        4: 98968,
+        5: 147897,
+        6: 654380,
+        7: 386649,
+        8: 164149,
+        9: 246267,
+        10: 420325,
+        11: 207956,
+        12: 136864,
+        13: 2465203,
+        14: 166746,
+        15: 815798
+    };
+    var sizeValues = ORDER.map(function (key) { return archiveSizes[key]; });
+    var minSizeLog = Math.log(Math.min.apply(null, sizeValues) + 1);
+    var sizeLogRange = Math.log(Math.max.apply(null, sizeValues) + 1) - minSizeLog;
+    ORDER.forEach(function (key) {
         var d = archiveData[key];
         var isGallery = Array.isArray(d.media);
         var isVideo = !isGallery && d.media && d.media.type === 'video';
-        var h = 26 + ((i * 31 + 17) % 64);
+        var size = archiveSizes[key];
+        var h = sizeLogRange ? 20 + Math.round((Math.log(size + 1) - minSizeLog) / sizeLogRange * 80) : 60;
+        var label = pad2(+key) + ' · ' + d.name + ' · ' + (size / 1024).toFixed(1) + ' KB';
         var bar = document.createElement('button');
         bar.type = 'button';
         bar.className = 'bar' + (isVideo ? ' alt' : '');
         bar.style.setProperty('--h', h + '%');
-        bar.title = pad2(+key) + ' · ' + d.name;
+        bar.title = label;
+        bar.setAttribute('aria-label', label + '，点击查看档案');
         bar.addEventListener('click', function () { openDetail(key); });
         barChart.appendChild(bar);
     });
@@ -3309,7 +3332,7 @@
         { title: 'Over"Quartzer"', artist: '末吉秀太 & ISSA', src: 'assets/music/Over Quartzer.mp3' },
         { title: 'Flower In A Hurriance', artist: 'Rockstar', src: 'assets/music/Flower In A Hurricane.mp3' },
         { title: '鳥の詩', artist: 'Lia', src: 'assets/music/鳥の詩(鸟之诗).mp3' },
-        { title: 'CLANNAD', artist: '菜太', src: 'assets/music/CLAANAD.mp3' },
+        { title: 'CLANNAD', artist: '菜太', src: 'assets/music/CLANNAD.mp3' },
         { title: 'Merry Christmas Mr. Lawrence', artist: '坂本龙一', src: 'assets/music/Merry Christmas Mr. Lawrence.mp3' },
         { title: 'Merry Christmas Mr. Lawrence - FYI', artist: '宇多田光', src: 'assets/music/Merry Christmas Mr. Lawrence - FYI.mp3' }
 
