@@ -689,42 +689,64 @@
         }
         .ksm-btn.primary.done { background: #1f1f1f; border-color: var(--line-2); color: var(--txt); }
 
-        /* 最近收录 */
-        .recent { display: flex; flex-direction: column; margin-top: 8px; }
-        .recent-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        /* 图片精选 */
+        .photo-wall {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .photo-wall button {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background-color: #0d0d0d;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+            background-size: 12px 12px;
+            cursor: zoom-in;
+        }
+        .photo-wall img {
             width: 100%;
-            padding: 8px 6px;
-            border-radius: 10px;
-            text-align: left;
-            transition: background 0.14s;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
         }
-        .recent-row:hover { background: var(--card-2); }
-        .recent-no {
-            width: 26px;
-            flex-shrink: 0;
-            font-family: var(--dot-font);
-            font-size: 11px;
-            letter-spacing: 0.6px;
-            color: var(--faint);
-        }
-        .recent-name {
-            flex: 1;
-            min-width: 0;
-            font-size: 12px;
+        .photo-wall button:hover img { transform: scale(1.08); }
+        .photo-wall .pw-label {
+            position: absolute;
+            left: 6px;
+            bottom: 5px;
+            max-width: calc(100% - 12px);
+            font-size: 9px;
+            letter-spacing: 0.2px;
+            color: #fff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            pointer-events: none;
         }
-        .recent-name small {
-            display: block;
-            margin-top: 2px;
+        .photo-wall .pw-zoom {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 9px;
-            color: var(--faint);
+            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            opacity: 0;
+            transition: opacity 0.16s;
+            pointer-events: none;
         }
-        .recent-arrow { font-size: 12px; color: var(--faint); }
+        .photo-wall button:hover .pw-zoom { opacity: 1; }
 
         /* 音乐速览 / 图集 */
         .row-c {
@@ -751,6 +773,15 @@
             font-family: var(--dot-font);
             font-size: 10px;
             color: var(--faint);
+        }
+        .qm-cover {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            border: 1px solid var(--line);
+            object-fit: cover;
+            background: #0d0d0d;
         }
         .qm-t {
             flex: 1;
@@ -1090,22 +1121,50 @@
             gap: 13px;
             padding: 8px 0;
         }
+        .music-art {
+            position: relative;
+            width: 176px;
+            height: 176px;
+            flex-shrink: 0;
+        }
+        .music-cover {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid var(--line-2);
+            background: #0d0d0d;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .music-art::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            pointer-events: none;
+            background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), transparent 38%, transparent 70%, rgba(0, 0, 0, 0.28));
+        }
         .music-disc {
-            width: 158px;
-            height: 158px;
+            position: absolute;
+            right: -13px;
+            bottom: -13px;
+            z-index: 2;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 38px;
-            flex-shrink: 0;
+            font-size: 17px;
+            color: var(--txt);
             background:
-                repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px),
-                radial-gradient(circle at 50% 50%, #161616 0 31%, #050505 32% 100%);
-            border: 1px solid var(--line-2);
-            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 6px #0a0a0a;
+                repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 5px),
+                radial-gradient(circle at 50% 50%, #161616 0 30%, #050505 31% 100%);
+            border: 1px solid var(--line-strong);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7);
         }
-        .music-disc.spin { animation: discSpin 14s linear infinite; }
+        .music-disc.spin { animation: discSpin 8s linear infinite; }
         @keyframes discSpin { to { transform: rotate(360deg); } }
         .music-meta { text-align: center; }
         .music-title { font-size: 16px; font-weight: 600; letter-spacing: -0.1px; }
@@ -1173,16 +1232,31 @@
             min-height: 0;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 4px;
             border-left: 1px solid var(--line);
             padding-left: 18px;
+            padding-right: 8px;
             overflow-y: auto;
+            overscroll-behavior: contain;
             scrollbar-width: thin;
-            scrollbar-color: #242424 transparent;
+            scrollbar-color: rgba(255, 255, 255, 0.32) rgba(255, 255, 255, 0.05);
         }
-        .music-list::-webkit-scrollbar { width: 6px; }
-        .music-list::-webkit-scrollbar-thumb { background: #242424; border-radius: 3px; }
+        .music-list::-webkit-scrollbar { width: 8px; }
+        .music-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        .music-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid transparent;
+            border-radius: 4px;
+            background-clip: content-box;
+        }
+        .music-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.48);
+            background-clip: content-box;
+        }
         .pl-item {
             display: flex;
             align-items: center;
@@ -1195,15 +1269,28 @@
         }
         .pl-item:hover { background: var(--card-2); }
         .pl-item.playing { border-color: rgba(255,255,255, 0.36); background: rgba(255,255,255, 0.08); }
-        .pl-index {
-            width: 20px;
+        .pl-cover {
+            position: relative;
+            width: 40px;
+            height: 40px;
             flex-shrink: 0;
-            font-family: var(--dot-font);
-            font-size: 11px;
-            letter-spacing: 0.8px;
-            color: var(--faint);
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid var(--line-2);
+            background: #0d0d0d;
         }
-        .pl-item.playing .pl-index { color: var(--violet-2); }
+        .pl-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .pl-cover i {
+            position: absolute;
+            left: 3px;
+            top: 2px;
+            font-family: var(--dot-font);
+            font-style: normal;
+            font-size: 8px;
+            letter-spacing: 0.4px;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+        }
         .pl-meta { flex: 1; min-width: 0; }
         .pl-title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .pl-artist { margin-top: 3px; font-size: 10px; color: var(--dim); }
@@ -1411,12 +1498,280 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        /* ---------- 图片查看 ---------- */
+        .arc-view {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0.72;
+            pointer-events: none;
+            transition: opacity 0.16s, transform 0.16s;
+        }
+        .arc-card:hover .arc-view { opacity: 1; transform: scale(1.06); }
+
+        .d-imgbtn {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+        .d-imgbtn img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.35s ease;
+        }
+        .d-imgbtn:hover img { transform: scale(1.015); }
+        .d-viewtip {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 9px;
+            letter-spacing: 0.4px;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 5;
+        }
+        .d-slide { cursor: zoom-in; }
+        .d-rail {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 28px;
+            display: flex;
+            gap: 6px;
+            padding: 2px;
+            overflow-x: auto;
+            z-index: 4;
+            scrollbar-width: none;
+        }
+        .d-rail::-webkit-scrollbar { display: none; }
+        .d-rail button {
+            flex: 0 0 46px;
+            width: 46px;
+            height: 34px;
+            padding: 0;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #050505;
+            opacity: 0.48;
+            transition: opacity 0.16s, border-color 0.16s;
+        }
+        .d-rail button.on { opacity: 1; border-color: #fff; }
+        .d-rail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+        /* ---------- 图片查看器 ---------- */
+        .imgview {
+            position: fixed;
+            inset: 0;
+            z-index: 9600;
+            display: none;
+            flex-direction: column;
+            background: rgba(2, 2, 2, 0.97);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .imgview.open { display: flex; animation: ivFade 0.18s ease; }
+        @keyframes ivFade { from { opacity: 0; } to { opacity: 1; } }
+        .iv-bar {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(8, 8, 8, 0.6);
+        }
+        .iv-head { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+        .iv-badge {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--dot-font);
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #fff;
+            background: var(--red);
+        }
+        .iv-titles { min-width: 0; }
+        .iv-titles b {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .iv-titles span {
+            display: block;
+            margin-top: 2px;
+            font-family: var(--dot-font);
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            color: var(--faint);
+        }
+        .iv-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .iv-btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            line-height: 1;
+            color: var(--dim);
+            text-decoration: none;
+            transition: color 0.16s, border-color 0.16s;
+        }
+        .iv-btn:hover { color: var(--txt); border-color: var(--line-2); }
+        .iv-btn.close:hover { color: #fff; border-color: var(--red); }
+        .iv-zoom {
+            min-width: 38px;
+            text-align: center;
+            font-family: var(--dot-font);
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            color: var(--dim);
+        }
+        .iv-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.045), transparent 62%),
+                radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.2px) 0 0 / 22px 22px,
+                #050505;
+        }
+        .iv-img {
+            max-width: 92%;
+            max-height: 94%;
+            object-fit: contain;
+            border-radius: 6px;
+            transform-origin: center center;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            will-change: transform;
+            display: none;
+        }
+        .iv-img.ready { display: block; }
+        .iv-img.dragging { cursor: grabbing; }
+        .iv-empty {
+            display: none;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            color: var(--dim);
+        }
+        .iv-stage.empty .iv-img { display: none; }
+        .iv-stage.empty .iv-empty { display: block; }
+        .iv-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--line-2);
+            background: rgba(10, 10, 10, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+        .iv-nav.prev { left: 16px; }
+        .iv-nav.next { right: 16px; }
+        .iv-nav[hidden] { display: none; }
+        .iv-nav:active { transform: translateY(-50%) scale(0.92); }
+        .iv-foot {
+            flex-shrink: 0;
+            padding: 10px 16px 14px;
+            border-top: 1px solid var(--line);
+            background: rgba(8, 8, 8, 0.6);
+        }
+        .iv-meta {
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 0.4px;
+            color: var(--faint);
+        }
+        .iv-thumbs {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+        .iv-thumbs::-webkit-scrollbar { display: none; }
+        .iv-thumbs button {
+            flex: 0 0 50px;
+            width: 50px;
+            height: 38px;
+            padding: 0;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            opacity: 0.45;
+            transition: opacity 0.16s, border-color 0.16s;
+        }
+        .iv-thumbs button.on { opacity: 1; border-color: #fff; }
+        .iv-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
         /* ---------- 点击字母 ---------- */
 
         /* ---------- 响应式 ---------- */
         @media (min-width: 761px) {
             .music-card { min-height: 430px; }
             .music-layout { min-height: 386px; }
+            .music-list { max-height: 386px; }
         }
         @media (max-width: 1180px) {
             .row-a { grid-template-columns: 1fr; }
@@ -1427,7 +1782,7 @@
         @media (max-width: 1020px) {
             .row-b { grid-template-columns: 1fr 1fr; }
             .row-b .card:last-child { grid-column: 1 / -1; }
-            .recent { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+            .photo-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
             .row-c { grid-template-columns: 1fr; }
         }
         @media (max-width: 860px) {
@@ -1446,7 +1801,7 @@
             .head-right { width: 100%; justify-content: flex-start; }
             .row-b { grid-template-columns: 1fr; }
             .row-b .card:last-child { grid-column: auto; }
-            .recent { grid-template-columns: 1fr; }
+            .photo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
             .detail { inset: 0; border-radius: 0; border: 0; }
             .detail-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 42vh) 1fr; }
@@ -1454,10 +1809,25 @@
             .d-info { padding: 16px 16px 14px; }
             .d-name { font-size: 22px; }
             .music-layout { grid-template-columns: 1fr; gap: 16px; }
-            .music-list { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 12px; }
-            .music-disc { width: 124px; height: 124px; font-size: 30px; }
+            .music-list { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 12px; max-height: 300px; }
+            .music-art { width: 132px; height: 132px; }
+            .music-disc { right: -8px; bottom: -8px; width: 46px; height: 46px; font-size: 14px; }
             .music-stage { gap: 10px; }
             .link-grid { grid-template-columns: 1fr; }
+            .iv-bar { padding: 8px 10px; gap: 8px; }
+            .iv-badge { display: none; }
+            .iv-tools { gap: 4px; }
+            .iv-btn { width: 29px; height: 29px; font-size: 11px; }
+            .iv-zoom { min-width: 32px; font-size: 9px; }
+            .iv-nav { width: 38px; height: 38px; font-size: 18px; }
+            .iv-nav.prev { left: 8px; }
+            .iv-nav.next { right: 8px; }
+            .iv-foot { padding: 8px 10px 10px; }
+            .iv-meta { font-size: 9px; }
+            .iv-thumbs { justify-content: flex-start; }
+            .iv-img { max-width: 96%; max-height: 92%; }
+            .d-rail { left: 8px; right: 8px; bottom: 24px; }
+            .d-rail button { flex-basis: 40px; width: 40px; height: 30px; }
         }
         @media (max-width: 520px) {
             .nav { flex-wrap: nowrap; }
@@ -1516,8 +1886,9 @@
             .person .nm { font-size: 10px; }
             .person .nm small { font-size: 8px; }
             .person .go { display: none; }
-            .recent-row { padding: 5px 4px; }
-            .recent-name { font-size: 10px; }
+            .photo-wall { gap: 4px; margin-top: 6px; }
+            .photo-wall .pw-label { font-size: 8px; }
+            .photo-wall .pw-zoom { display: none; }
             .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
             .arc-media { aspect-ratio: 16 / 10; }
             .arc-body { padding: 6px 7px 8px; }
@@ -1544,18 +1915,30 @@
             .pigX-btn { font-size: 9.5px; padding: 6px 9px; }
             .music-card { padding: 10px; }
             .music-layout { grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
-            .music-disc { width: 68px; height: 68px; font-size: 20px; }
+            .music-art { width: 78px; height: 78px; }
+            .music-cover { border-radius: 12px; }
+            .music-art::after { border-radius: 12px; }
+            .music-disc { right: -6px; bottom: -6px; width: 32px; height: 32px; font-size: 11px; }
             .music-stage { gap: 5px; }
             .music-title { font-size: 11px; }
             .music-artist, .music-times { font-size: 8px; }
             .music-controls { gap: 7px; }
             .mc-btn { width: 28px; height: 28px; font-size: 10px; }
             .mc-btn.play { width: 36px; height: 36px; font-size: 12px; }
-            .music-list { border-left: 1px solid var(--line); border-top: 0; padding-left: 7px; padding-top: 0; }
+            .music-list { border-left: 1px solid var(--line); border-top: 0; padding-left: 7px; padding-top: 0; max-height: 190px; }
             .pl-item { padding: 5px 6px; gap: 7px; }
+            .pl-cover { width: 32px; height: 32px; border-radius: 7px; }
             .pl-title { font-size: 10px; }
             .pl-artist { font-size: 8px; }
             .pl-state { display: none; }
+            .iv-tools a, .iv-zoom { display: none; }
+            .iv-titles b { font-size: 10px; }
+            .iv-titles span { font-size: 8px; }
+            .iv-btn { width: 26px; height: 26px; font-size: 10px; }
+            .iv-nav { width: 32px; height: 32px; font-size: 15px; }
+            .iv-thumbs button { flex-basis: 42px; width: 42px; height: 32px; }
+            .iv-meta { font-size: 8px; }
+            .d-viewtip { font-size: 8px; padding: 4px 8px; }
             .wp-thumb { flex-basis: 120px; }
             .wp-thumb .t-img { height: 70px; }
             .btn { height: 32px; font-size: 9.5px; padding: 0 10px; }
@@ -1582,7 +1965,8 @@
             .content { padding: 12px 14px 18px; }
             .detail { inset: 0; border-radius: 0; border: 0; }
             .detail-bar { height: 36px; }
-            .music-disc { width: 96px; height: 96px; font-size: 24px; }
+            .music-art { width: 104px; height: 104px; }
+            .music-disc { right: -8px; bottom: -8px; width: 36px; height: 36px; font-size: 12px; }
             .d-name { font-size: 18px; }
             .d-info { padding: 12px 14px 10px; gap: 8px; }
         }
@@ -2156,7 +2540,7 @@
     <!-- 启动加载条 -->
     <div class="boot" id="boot" aria-hidden="true">
         <div class="boot-inner">
-            <div class="boot-brand"><b>BIO RECORD</b> 5.0</div>
+            <div class="boot-brand"><b>CLASS ACHIEVE</b> 5.0</div>
             <div class="boot-track"><i class="boot-fill" id="bootFill"></i></div>
             <div class="boot-pct" id="bootPct">0%</div>
         </div>
@@ -2237,8 +2621,8 @@
                         <div class="people" id="peopleList"></div>
                     </div>
                     <div class="card">
-                        <div class="card-head"><h3>最近收录</h3><span class="mini">RECENT</span></div>
-                        <div class="recent" id="recentList"></div>
+                        <div class="card-head"><h3>图片精选</h3><span class="mini">PHOTO WALL</span></div>
+                        <div class="photo-wall" id="photoWall"></div>
                     </div>
                 </div>
 
@@ -2248,7 +2632,7 @@
                         <div class="quick-music" id="quickMusic"></div>
                     </div>
                     <div class="card">
-                        <div class="card-head"><h3>图集 · 档案 13</h3><span class="mini">12 张</span></div>
+                        <div class="card-head"><h3>图集 · 档案 13</h3><span class="mini" id="galCount">14 张</span></div>
                         <div class="gal-strip" id="galStrip"></div>
                     </div>
                 </div>
@@ -2301,7 +2685,10 @@
                 <div class="card music-card">
                     <div class="music-layout">
                         <div class="music-stage">
-                            <div class="music-disc" id="musicDisc">♫</div>
+                            <div class="music-art" id="musicArt">
+                                <img class="music-cover" id="musicCover" alt="专辑封面" draggable="false">
+                                <span class="music-disc" id="musicDisc" aria-hidden="true">♫</span>
+                            </div>
                             <div class="music-meta">
                                 <div class="music-title" id="mTitle">Apple Music</div>
                                 <div class="music-artist" id="mArtist">点击列表播放</div>
@@ -2366,6 +2753,41 @@
                     <button id="dNext" type="button">下一位 →</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         图片查看器
+         ============================================================ -->
+    <div class="imgview" id="imgView" aria-hidden="true" role="dialog" aria-label="图片查看器">
+        <div class="iv-bar">
+            <div class="iv-head">
+                <span class="iv-badge">IMG</span>
+                <div class="iv-titles">
+                    <b id="ivTitle">图片查看</b>
+                    <span id="ivCount">01 / 01</span>
+                </div>
+            </div>
+            <div class="iv-tools">
+                <button class="iv-btn" type="button" data-iv="zoomout" aria-label="缩小">−</button>
+                <span class="iv-zoom" id="ivZoom">100%</span>
+                <button class="iv-btn" type="button" data-iv="zoomin" aria-label="放大">+</button>
+                <button class="iv-btn" type="button" data-iv="rotate" aria-label="旋转">⟳</button>
+                <button class="iv-btn" type="button" data-iv="reset" aria-label="复位">↺</button>
+                <a class="iv-btn" id="ivOpen" href="#" target="_blank" rel="noopener noreferrer" aria-label="新窗口打开原图">↗</a>
+                <a class="iv-btn" id="ivDownload" href="#" download aria-label="下载原图">⤓</a>
+                <button class="iv-btn close" type="button" data-iv="close" aria-label="关闭">✕</button>
+            </div>
+        </div>
+        <div class="iv-stage" id="ivStage">
+            <button class="iv-nav prev" type="button" id="ivPrev" aria-label="上一张">‹</button>
+            <img class="iv-img" id="ivImg" alt="" draggable="false">
+            <span class="iv-empty" id="ivEmpty">图片无法加载</span>
+            <button class="iv-nav next" type="button" id="ivNext" aria-label="下一张">›</button>
+        </div>
+        <div class="iv-foot">
+            <div class="iv-meta" id="ivMeta">滚轮缩放 · 拖动平移 · 双击复位</div>
+            <div class="iv-thumbs" id="ivThumbs"></div>
         </div>
     </div>
 
@@ -2752,19 +3174,31 @@
         peopleList.appendChild(row);
     });
 
-    /* ===== 总览：最近收录 ===== */
-    var recentList = document.getElementById('recentList');
-    ORDER.slice(-5).reverse().forEach(function (key) {
+    /* ===== 总览：图片精选 ===== */
+    var photoWall = document.getElementById('photoWall');
+    var pickKeys = [1, 3, 5, 7, 10, 13];
+    var pickImages = [];
+    pickKeys.forEach(function (key) {
         var d = archiveData[key];
-        var row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'recent-row';
-        row.innerHTML =
-            '<span class="recent-no">' + pad2(+key) + '</span>' +
-            '<span class="recent-name">' + esc(d.name) + '<small>' + esc(d.hobby || d.desc || '—') + '</small></span>' +
-            '<span class="recent-arrow">↗</span>';
-        row.addEventListener('click', function () { openDetail(key); });
-        recentList.appendChild(row);
+        if (!d) return;
+        var m = Array.isArray(d.media) ? d.media[0] : d.media;
+        if (!m || m.type === 'video' || !m.src) return;
+        pickImages.push({ src: m.src, type: 'img', caption: d.name });
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pw-item';
+        b.innerHTML =
+            '<img loading="lazy" src="' + m.src + '" alt="">' +
+            '<span class="pw-label">' + esc(d.name) + '</span>' +
+            '<span class="pw-zoom">⤢</span>';
+        var im = b.querySelector('img');
+        if (im) im.addEventListener('error', function () { this.remove(); });
+        (function (idx) {
+            b.addEventListener('click', function () {
+                openImageViewer(pickImages, idx, '图片精选 · 全站影像');
+            });
+        })(pickImages.length - 1);
+        photoWall.appendChild(b);
     });
 
     /* ===== 档案库 ===== */
@@ -2784,6 +3218,7 @@
                 (first && first.src && !isVideo ? '<img loading="lazy" src="' + first.src + '" alt="">' : '') +
                 '<span class="arc-icon">' + d.icon + '</span>' +
                 '<span class="arc-no">' + pad2(+key) + '</span>' +
+                '<span class="arc-view">' + (isVideo ? '▶' : '⤢') + '</span>' +
             '</div>' +
             '<div class="arc-body">' +
                 '<div class="arc-name">' + esc(d.name) + '</div>' +
@@ -2877,10 +3312,23 @@
                 for (var i = 0; i < media.length; i++) {
                     html += '<i data-dot="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></i>';
                 }
+                html += '</div><div class="d-rail">';
+                for (var r = 0; r < media.length; r++) {
+                    html += '<button type="button" data-rail="' + r + '"' + (r === 0 ? ' class="on"' : '') + '>' +
+                            '<img src="' + media[r].src + '" alt=""></button>';
+                }
                 html += '</div>';
             }
-            html += '</div>';
+            html += '<div class="d-viewtip">🔍 点击图片放大 · 滚轮缩放</div></div>';
             box.innerHTML = html;
+
+            var title = document.getElementById('dTitle').textContent;
+            $$('.d-slide', box).forEach(function (img, i) {
+                img.addEventListener('click', function () {
+                    if (box._swiped) { box._swiped = false; return; }
+                    openImageViewer(media, i, title);
+                });
+            });
             if (media.length > 1) bindSlider(box);
             return;
         }
@@ -2898,38 +3346,245 @@
             return;
         }
 
-        box.innerHTML = '<img src="' + media.src + '" alt="" draggable="false">';
+        box.innerHTML = '<button class="d-imgbtn" type="button">' +
+            '<img src="' + media.src + '" alt="" draggable="false">' +
+            '<span class="d-viewtip">🔍 点击放大 · 滚轮缩放</span>' +
+            '</button>';
+        var singleTitle = document.getElementById('dTitle').textContent;
+        box.querySelector('.d-imgbtn').addEventListener('click', function () {
+            openImageViewer(media, 0, singleTitle);
+        });
     }
 
     function bindSlider(root) {
         var track = root.querySelector('.d-track');
         var slides = $$('.d-slide', track);
         var dots = $$('.d-dots i', root);
+        var rails = $$('.d-rail button', root);
         var idx = 0;
 
         function go(n) {
             idx = (n + slides.length) % slides.length;
             track.style.transform = 'translateX(-' + (idx * 100) + '%)';
             dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+            rails.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
         }
         root.querySelector('[data-prev]').addEventListener('click', function (e) { e.stopPropagation(); go(idx - 1); });
         root.querySelector('[data-next]').addEventListener('click', function (e) { e.stopPropagation(); go(idx + 1); });
         dots.forEach(function (d, i) {
             d.addEventListener('click', function (e) { e.stopPropagation(); go(i); });
         });
+        rails.forEach(function (b, i) {
+            b.addEventListener('click', function (e) { e.stopPropagation(); go(i); });
+        });
 
         var sx = null, sy = null;
+        root._swiped = false;
         track.addEventListener('touchstart', function (e) {
             sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+            root._swiped = false;
         }, { passive: true });
         track.addEventListener('touchend', function (e) {
             if (sx === null) return;
             var dx = e.changedTouches[0].clientX - sx;
             var dy = e.changedTouches[0].clientY - sy;
-            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+                root._swiped = true;
+                go(idx + (dx < 0 ? 1 : -1));
+            }
             sx = null; sy = null;
         }, { passive: true });
     }
+
+    /* ===== 图片查看器 ===== */
+    var ivRoot = document.getElementById('imgView');
+    var ivStage = document.getElementById('ivStage');
+    var ivImg = document.getElementById('ivImg');
+    var ivTitleEl = document.getElementById('ivTitle');
+    var ivCountEl = document.getElementById('ivCount');
+    var ivMetaEl = document.getElementById('ivMeta');
+    var ivZoomEl = document.getElementById('ivZoom');
+    var ivThumbsEl = document.getElementById('ivThumbs');
+    var ivPrev = document.getElementById('ivPrev');
+    var ivNext = document.getElementById('ivNext');
+    var ivOpen = document.getElementById('ivOpen');
+    var ivDownload = document.getElementById('ivDownload');
+    var ivList = [];
+    var ivIndex = 0;
+    var ivLabel = '';
+    var ivScale = 1, ivRot = 0, ivPanX = 0, ivPanY = 0;
+    var ivDrag = null;
+
+    function ivFileName(src) {
+        var clean = String(src || '').split('?')[0].split('#')[0];
+        var parts = clean.split('/');
+        return parts[parts.length - 1] || 'image';
+    }
+
+    function ivApply(animate) {
+        ivImg.style.transition = animate ? 'transform 0.16s ease' : 'none';
+        ivImg.style.transform = 'translate(' + ivPanX + 'px,' + ivPanY + 'px) scale(' + ivScale.toFixed(3) + ') rotate(' + ivRot + 'deg)';
+        ivZoomEl.textContent = Math.round(ivScale * 100) + '%';
+    }
+
+    function ivReset() {
+        ivScale = 1;
+        ivRot = 0;
+        ivPanX = 0;
+        ivPanY = 0;
+        ivApply(false);
+    }
+
+    function ivZoomBy(f) {
+        ivScale = Math.min(5, Math.max(0.2, ivScale * f));
+        if (ivScale <= 1.001) { ivPanX = 0; ivPanY = 0; }
+        ivApply(true);
+    }
+
+    function ivShowInfo() {
+        ivStage.classList.remove('empty');
+        var item = ivList[ivIndex];
+        if (!item) return;
+        var name = ivFileName(item.src);
+        var ext = name.indexOf('.') !== -1 ? name.split('.').pop().toUpperCase() : 'IMG';
+        ivMetaEl.textContent = ivImg.naturalWidth + ' × ' + ivImg.naturalHeight + ' px · ' + ext +
+            ' · 第 ' + (ivIndex + 1) + ' / ' + ivList.length + ' 张 · 滚轮缩放 / 拖动平移 / 双击复位';
+    }
+
+    function ivSet(index) {
+        if (!ivList.length) return;
+        ivIndex = (index + ivList.length) % ivList.length;
+        var item = ivList[ivIndex];
+        ivStage.classList.remove('empty');
+        ivImg.classList.remove('ready');
+        ivImg.onload = null;
+        ivImg.onerror = null;
+        ivImg.src = item.src;
+        ivImg.alt = item.caption || ivLabel;
+        ivImg.classList.add('ready');
+        ivTitleEl.textContent = item.caption || ivLabel;
+        ivCountEl.textContent = pad2(ivIndex + 1) + ' / ' + pad2(ivList.length);
+        ivMetaEl.textContent = '正在读取图片信息…';
+        ivOpen.href = item.src;
+        ivDownload.href = item.src;
+        ivDownload.setAttribute('download', ivFileName(item.src));
+        ivPrev.hidden = ivNext.hidden = ivList.length < 2;
+        ivReset();
+        $$('.iv-thumbs button', ivThumbsEl).forEach(function (b, i) {
+            b.classList.toggle('on', i === ivIndex);
+        });
+        if (ivImg.complete && ivImg.naturalWidth) {
+            ivShowInfo();
+        } else {
+            ivImg.onload = ivShowInfo;
+            ivImg.onerror = function () {
+                ivStage.classList.add('empty');
+                ivMetaEl.textContent = '图片无法加载 · 原文件可能不存在';
+            };
+        }
+    }
+
+    function ivRenderThumbs() {
+        ivThumbsEl.innerHTML = '';
+        if (ivList.length < 2) {
+            ivThumbsEl.style.display = 'none';
+            return;
+        }
+        ivThumbsEl.style.display = '';
+        ivList.forEach(function (item, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.innerHTML = '<img src="' + item.src + '" alt="">';
+            b.addEventListener('click', function () { ivSet(i); });
+            ivThumbsEl.appendChild(b);
+        });
+    }
+
+    function openImageViewer(media, index, title) {
+        var arr = Array.isArray(media) ? media : [media];
+        var imgs = arr.filter(function (m) { return m && m.type !== 'video' && m.src; });
+        if (!imgs.length) return;
+        ivLabel = title || '图片查看';
+        ivList = imgs.map(function (m, i) {
+            return { src: m.src, caption: m.caption || (ivLabel + ' · ' + pad2(i + 1)) };
+        });
+        ivRenderThumbs();
+        ivRoot.classList.add('open');
+        ivRoot.setAttribute('aria-hidden', 'false');
+        ivSet(Math.max(0, Math.min(index || 0, ivList.length - 1)));
+    }
+
+    function closeImageViewer() {
+        ivRoot.classList.remove('open');
+        ivRoot.setAttribute('aria-hidden', 'true');
+        ivImg.removeAttribute('src');
+        ivImg.classList.remove('ready');
+        ivStage.classList.remove('empty');
+        ivImg.style.transform = '';
+        ivList = [];
+        ivIndex = 0;
+        ivDrag = null;
+        ivScale = 1;
+        ivRot = 0;
+        ivPanX = 0;
+        ivPanY = 0;
+    }
+
+    ivRoot.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('[data-iv]') : null;
+        if (!btn) return;
+        var act = btn.getAttribute('data-iv');
+        if (act === 'close') closeImageViewer();
+        else if (act === 'zoomin') ivZoomBy(1.25);
+        else if (act === 'zoomout') ivZoomBy(1 / 1.25);
+        else if (act === 'rotate') { ivRot = (ivRot + 90) % 360; ivApply(true); }
+        else if (act === 'reset') ivReset();
+    });
+    ivPrev.addEventListener('click', function () { ivSet(ivIndex - 1); });
+    ivNext.addEventListener('click', function () { ivSet(ivIndex + 1); });
+
+    ivStage.addEventListener('wheel', function (e) {
+        if (!ivRoot.classList.contains('open')) return;
+        e.preventDefault();
+        ivZoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+    }, { passive: false });
+
+    ivImg.addEventListener('dblclick', function (e) {
+        e.preventDefault();
+        if (ivScale > 1.05) ivReset();
+        else { ivScale = 2.2; ivApply(true); }
+    });
+
+    ivImg.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        ivDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, px: ivPanX, py: ivPanY, moved: false };
+        ivImg.classList.add('dragging');
+        try { ivImg.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    ivImg.addEventListener('pointermove', function (e) {
+        if (!ivDrag || e.pointerId !== ivDrag.id) return;
+        var dx = e.clientX - ivDrag.x;
+        var dy = e.clientY - ivDrag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) ivDrag.moved = true;
+        if (ivScale > 1.001) {
+            ivPanX = ivDrag.px + dx;
+            ivPanY = ivDrag.py + dy;
+            ivApply(false);
+        }
+    });
+    ivImg.addEventListener('pointerup', function (e) {
+        if (!ivDrag || e.pointerId !== ivDrag.id) return;
+        var dx = e.clientX - ivDrag.x;
+        if (!ivDrag.moved && ivScale <= 1.001 && ivList.length > 1 && Math.abs(dx) > 60) {
+            ivSet(ivIndex + (dx < 0 ? 1 : -1));
+        }
+        ivDrag = null;
+        ivImg.classList.remove('dragging');
+    });
+    ivImg.addEventListener('pointercancel', function () {
+        ivDrag = null;
+        ivImg.classList.remove('dragging');
+    });
 
     function renderDetail(id) {
         id = String(id);
@@ -3077,6 +3732,57 @@
     }, { passive: true });
 
     /* ===== 总览：音乐速览 ===== */
+    /* ===== 专辑封面生成（离线可用） ===== */
+    var COVER_PALETTES = [
+        ['#2a0609', '#d71921', '#ffc4c8'],
+        ['#03101f', '#0a6cff', '#a9dcff'],
+        ['#170420', '#9f1fd8', '#ffb3f2'],
+        ['#03150e', '#12a36b', '#b6f5d6'],
+        ['#03121c', '#1e8fb8', '#c9efff'],
+        ['#1b0f03', '#d98a20', '#ffe6b8'],
+        ['#040a1f', '#2b3fa8', '#ccd7ff'],
+        ['#1b0418', '#c72a8a', '#ffc9e8']
+    ];
+    function xmlEsc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function clipText(s, n) {
+        s = String(s == null ? '' : s);
+        return s.length > n ? s.slice(0, n - 1) + '…' : s;
+    }
+    function coverArt(i, title, artist) {
+        var p = COVER_PALETTES[((i % COVER_PALETTES.length) + COVER_PALETTES.length) % COVER_PALETTES.length];
+        var mono = String(title || 'A').replace(/["'“”‘’·.\-–—\s]/g, '');
+        mono = clipText(mono, 2) || 'A';
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">' +
+            '<defs>' +
+            '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/>' +
+            '</linearGradient>' +
+            '<radialGradient id="r" cx="26%" cy="18%" r="80%">' +
+            '<stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>' +
+            '<stop offset=".45" stop-color="#ffffff" stop-opacity=".06"/>' +
+            '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
+            '</radialGradient>' +
+            '</defs>' +
+            '<rect width="480" height="480" fill="url(#g)"/>' +
+            '<rect width="480" height="480" fill="url(#r)"/>' +
+            '<g fill="none" stroke="' + p[2] + '" stroke-opacity=".24">' +
+            '<circle cx="352" cy="330" r="46"/><circle cx="352" cy="330" r="68"/>' +
+            '<circle cx="352" cy="330" r="90"/><circle cx="352" cy="330" r="112"/>' +
+            '</g>' +
+            '<circle cx="352" cy="330" r="9" fill="' + p[2] + '" fill-opacity=".85"/>' +
+            '<text x="44" y="300" font-family="Helvetica,Arial,sans-serif" font-size="122" font-weight="700" fill="' + p[2] + '" fill-opacity=".92">' + xmlEsc(mono) + '</text>' +
+            '<text x="46" y="404" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#ffffff" fill-opacity=".94">' + xmlEsc(clipText(title, 20)) + '</text>' +
+            '<text x="46" y="434" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#ffffff" fill-opacity=".6" letter-spacing="1.6">' + xmlEsc(clipText(artist, 18)) + '</text>' +
+            '<text x="436" y="40" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3.6" fill="#ffffff" fill-opacity=".55">APPLE MUSIC</text>' +
+            '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    window.BioCoverArt = coverArt;
+
     var QUICK_TRACKS = [
         { t: 'EXCITE', a: '三浦大知' },
         { t: 'Be The One', a: 'Beverly' },
@@ -3090,6 +3796,7 @@
         row.className = 'qm-row';
         row.innerHTML =
             '<span class="qm-i">' + pad2(i + 1) + '</span>' +
+            '<img class="qm-cover" src="' + coverArt(i, m.t, m.a) + '" alt="">' +
             '<span class="qm-t">' + esc(m.t) + '</span>' +
             '<span class="qm-a">' + esc(m.a) + '</span>' +
             '<span class="qm-go">▶</span>';
@@ -3106,14 +3813,18 @@
     /* ===== 总览：图集 ===== */
     var galStrip = document.getElementById('galStrip');
     var galMedia = archiveData[13] && Array.isArray(archiveData[13].media) ? archiveData[13].media : [];
-    galMedia.slice(0, 6).forEach(function (m, i) {
+    var galCountEl = document.getElementById('galCount');
+    if (galCountEl) galCountEl.textContent = galMedia.length + ' 张';
+    galMedia.forEach(function (m, i) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'gal-thumb';
         b.innerHTML = '<img loading="lazy" src="' + m.src + '" alt=""><span>' + pad2(i + 1) + '</span>';
         var im = b.querySelector('img');
         if (im) im.addEventListener('error', function () { this.remove(); });
-        b.addEventListener('click', function () { openDetail(13); });
+        b.addEventListener('click', function () {
+            openImageViewer(galMedia, i, '自慰浩的档案 · 图集');
+        });
         galStrip.appendChild(b);
     });
 
@@ -3184,6 +3895,14 @@
 
     /* ===== 键盘 ===== */
     document.addEventListener('keydown', function (e) {
+        if (ivRoot.classList.contains('open')) {
+            if (e.key === 'Escape') { closeImageViewer(); return; }
+            if (e.key === 'ArrowLeft') { ivSet(ivIndex - 1); return; }
+            if (e.key === 'ArrowRight') { ivSet(ivIndex + 1); return; }
+            if (e.key === '+' || e.key === '=') { ivZoomBy(1.25); return; }
+            if (e.key === '-' || e.key === '_') { ivZoomBy(1 / 1.25); return; }
+            if (e.key === '0') { ivReset(); return; }
+        }
         if (e.key === 'Escape') {
             if (window.BioStory && window.BioStory.isOpen()) { window.BioStory.close(); return; }
             if (detail.classList.contains('open')) { closeDetail(); return; }
@@ -3337,6 +4056,10 @@
         { title: 'Merry Christmas Mr. Lawrence - FYI', artist: '宇多田光', src: 'assets/music/Merry Christmas Mr. Lawrence - FYI.mp3' }
 
     ];
+    var DEFAULT_COVER = window.BioCoverArt ? window.BioCoverArt(0, 'Apple Music', 'CLASS ACHIEVE 5.0') : '';
+    MUSIC_PLAYLIST.forEach(function (m, i) {
+        m.cover = window.BioCoverArt ? window.BioCoverArt(i, m.title, m.artist) : DEFAULT_COVER;
+    });
     var audio = document.getElementById('globalAudio');
     var mIndex = -1;
     var mPlaying = false;
@@ -3352,7 +4075,7 @@
         list.innerHTML = MUSIC_PLAYLIST.map(function (m, i) {
             var on = (i === mIndex);
             return '<div class="pl-item' + (on ? ' playing' : '') + '" data-i="' + i + '">' +
-                '<span class="pl-index">' + pad2(i + 1) + '</span>' +
+                '<span class="pl-cover"><img src="' + m.cover + '" alt=""><i>' + pad2(i + 1) + '</i></span>' +
                 '<div class="pl-meta"><div class="pl-title">' + esc(m.title) + '</div>' +
                 '<div class="pl-artist">' + esc(m.artist) + '</div></div>' +
                 '<span class="pl-state">' + (on ? (mPlaying ? '▶ ON' : 'Ⅱ PAUSE') : '') + '</span>' +
@@ -3367,6 +4090,9 @@
         var t = mIndex >= 0 ? MUSIC_PLAYLIST[mIndex] : null;
         $('#mTitle').textContent = t ? t.title : 'Apple Music';
         $('#mArtist').textContent = t ? t.artist : '点击列表播放';
+        var cover = t ? t.cover : DEFAULT_COVER;
+        var coverEl = $('#musicCover');
+        if (coverEl && coverEl.getAttribute('src') !== cover) coverEl.src = cover;
         $('#mPlay').textContent = mPlaying ? '❚❚' : '▶';
         $('#musicDisc').classList.toggle('spin', mPlaying);
         var dur = audio.duration || 0;
